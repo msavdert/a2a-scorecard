@@ -2,11 +2,11 @@
 
 Aggregate measurement only. No individual operator or target is named anywhere in this report - see ADR-0018. Per-target results remain available in the published dataset for anyone who wants to reproduce these figures or recompute them under a different operator cap.
 
-Generated: 2026-11-01T10:41:12+00:00
+Generated: 2026-12-01T21:15:19+00:00
 
 ## Provenance
 
-- Run(s): run-20260823T025632Z, run-20260901T083650Z, run-20261001T100518Z, run-20261101T102428Z
+- Run(s): run-20260823T025632Z, run-20260901T083650Z, run-20261001T100518Z, run-20261101T102428Z, run-20261201T205739Z
 - Scanner version(s): 0.3.0
 - Grading version(s): 1
 - Spec version(s): v1.0.1
@@ -23,24 +23,24 @@ Generated: 2026-11-01T10:41:12+00:00
 Every capped target record, including absences. Absences (excluded, throttled, skipped, errored, budget/deadline-exceeded) are not scan results and are never counted as failures below.
 
 - `error`: 0/2023 (0.0%) of capped target records
-- `throttled`: 3/2023 (0.1%) of capped target records
+- `throttled`: 5/2023 (0.2%) of capped target records
 - `budget_exceeded`: 1/2023 (0.0%) of capped target records
 - `deadline_exceeded`: 0/2023 (0.0%) of capped target records
 - `skipped_recent`: 0/2023 (0.0%) of capped target records
 - `skipped_throttled_group`: 2/2023 (0.1%) of capped target records
 - `excluded`: 0/2023 (0.0%) of capped target records
-- `ok`: 2017/2023 (99.7%) of capped target records
+- `ok`: 2015/2023 (99.6%) of capped target records
 
 ## Reachability and scannability
 
-- Reachable (C001 concluded PASS or WARN - the endpoint answered at all, over HTTPS or plain HTTP): 1879/2017 (93.2%) of capped scanned targets
-- Scannable (C011 concluded PASS - a parseable Agent Card was served): 1455/2017 (72.1%) of capped scanned targets
+- Reachable (C001 concluded PASS or WARN - the endpoint answered at all, over HTTPS or plain HTTP): 1865/2015 (92.6%) of capped scanned targets
+- Scannable (C011 concluded PASS - a parseable Agent Card was served): 1403/2015 (69.6%) of capped scanned targets
 
 ## Spec generation
 
-- `undetermined`: 619/2017 (30.7%) of capped scanned targets
-- `v0.x`: 922/2017 (45.7%) of capped scanned targets
-- `v1`: 476/2017 (23.6%) of capped scanned targets
+- `undetermined`: 662/2015 (32.9%) of capped scanned targets
+- `v0.x`: 890/2015 (44.2%) of capped scanned targets
+- `v1`: 463/2015 (23.0%) of capped scanned targets
 
 ## Grade distribution (stratified by spec generation, never pooled)
 
@@ -48,142 +48,142 @@ ADR-0017 rule 4: grades are never pooled across spec generations, because v0.x c
 
 ### `undetermined`
 
-- A: 0/619 (0.0%) of capped undetermined scans
-- B: 0/619 (0.0%) of capped undetermined scans
-- C: 0/619 (0.0%) of capped undetermined scans
-- D: 34/619 (5.5%) of capped undetermined scans
-- F: 585/619 (94.5%) of capped undetermined scans
-- NG: 0/619 (0.0%) of capped undetermined scans
+- A: 0/662 (0.0%) of capped undetermined scans
+- B: 0/662 (0.0%) of capped undetermined scans
+- C: 0/662 (0.0%) of capped undetermined scans
+- D: 31/662 (4.7%) of capped undetermined scans
+- F: 631/662 (95.3%) of capped undetermined scans
+- NG: 0/662 (0.0%) of capped undetermined scans
 
 ### `v0.x`
 
-- A: 0/922 (0.0%) of capped v0.x scans
-- B: 118/922 (12.8%) of capped v0.x scans
-- C: 0/922 (0.0%) of capped v0.x scans
-- D: 725/922 (78.6%) of capped v0.x scans
-- F: 0/922 (0.0%) of capped v0.x scans
-- NG: 79/922 (8.6%) of capped v0.x scans
+- A: 0/890 (0.0%) of capped v0.x scans
+- B: 114/890 (12.8%) of capped v0.x scans
+- C: 0/890 (0.0%) of capped v0.x scans
+- D: 710/890 (79.8%) of capped v0.x scans
+- F: 0/890 (0.0%) of capped v0.x scans
+- NG: 66/890 (7.4%) of capped v0.x scans
 
 ### `v1`
 
-- A: 25/476 (5.3%) of capped v1 scans
-- B: 72/476 (15.1%) of capped v1 scans
-- C: 131/476 (27.5%) of capped v1 scans
-- D: 113/476 (23.7%) of capped v1 scans
-- F: 5/476 (1.1%) of capped v1 scans
-- NG: 130/476 (27.3%) of capped v1 scans
+- A: 25/463 (5.4%) of capped v1 scans
+- B: 80/463 (17.3%) of capped v1 scans
+- C: 117/463 (25.3%) of capped v1 scans
+- D: 107/463 (23.1%) of capped v1 scans
+- F: 3/463 (0.6%) of capped v1 scans
+- NG: 131/463 (28.3%) of capped v1 scans
 
 ## Agent Card location
 
-- Well-known path (`/.well-known/agent-card.json`): 1282/1483 (86.4%) of capped targets with a card present
-- Legacy path (`/.well-known/agent.json`): 201/1483 (13.6%) of capped targets with a card present
+- Well-known path (`/.well-known/agent-card.json`): 1245/1435 (86.8%) of capped targets with a card present
+- Legacy path (`/.well-known/agent.json`): 190/1435 (13.2%) of capped targets with a card present
 
 ## Auth-gated endpoints
 
-- 132/2017 (6.5%) of capped scanned targets. These returned 401/403 on the conformance probe and were, per policy, not probed further behind the gate.
+- 115/2015 (5.7%) of capped scanned targets. These returned 401/403 on the conformance probe and were, per policy, not probed further behind the gate.
 
 ## Posture and conditional-binding pass rates
 
 Each rate is over the subset of scans where the check applied (non-SKIP); most cards do not declare every optional feature.
 
-- TLS posture (C032) PASS rate: 1871/2011 (93.0%) of capped scans where C032 was applicable (non-SKIP)
-- Card signature (C031) PASS rate: 57/620 (9.2%) of capped scans where C031 was applicable (non-SKIP)
-- Streaming binding (C022) PASS rate: 7/1516 (0.5%) of capped scans where C022 was applicable (non-SKIP)
-- REST/HTTP+JSON binding (C023) PASS rate: 8/759 (1.1%) of capped scans where C023 was applicable (non-SKIP)
+- TLS posture (C032) PASS rate: 1854/2009 (92.3%) of capped scans where C032 was applicable (non-SKIP)
+- Card signature (C031) PASS rate: 58/671 (8.6%) of capped scans where C031 was applicable (non-SKIP)
+- Streaming binding (C022) PASS rate: 6/1537 (0.4%) of capped scans where C022 was applicable (non-SKIP)
+- REST/HTTP+JSON binding (C023) PASS rate: 9/793 (1.1%) of capped scans where C023 was applicable (non-SKIP)
 
 ## Probe coverage distribution
 
-- n = 2017; median coverage = 0.69; Q1 = 0.69; Q3 = 1.00
+- n = 2015; median coverage = 0.69; Q1 = 0.69; Q3 = 1.00
 - Coverage is applicable_weight / max_weight (ADR-0015): the fraction of the rubric a scan actually measured. Conditional checks (signature, security schemes, streaming, REST) SKIP on most targets by design, so coverage well below 1.0 is normal.
 
 ## Per-check status distribution
 
 ### C001 - Endpoint reachable over HTTPS
 
-- `fail`: 138/2017 (6.8%) of capped scanned targets
-- `pass`: 1878/2017 (93.1%) of capped scanned targets
-- `warn`: 1/2017 (0.0%) of capped scanned targets
+- `fail`: 150/2015 (7.4%) of capped scanned targets
+- `pass`: 1864/2015 (92.5%) of capped scanned targets
+- `warn`: 1/2015 (0.0%) of capped scanned targets
 
 ### C010 - Agent Card served at well-known URI
 
-- `blocked`: 138/2017 (6.8%) of capped scanned targets
-- `fail`: 396/2017 (19.6%) of capped scanned targets
-- `pass`: 1282/2017 (63.6%) of capped scanned targets
-- `warn`: 201/2017 (10.0%) of capped scanned targets
+- `blocked`: 150/2015 (7.4%) of capped scanned targets
+- `fail`: 430/2015 (21.3%) of capped scanned targets
+- `pass`: 1245/2015 (61.8%) of capped scanned targets
+- `warn`: 190/2015 (9.4%) of capped scanned targets
 
 ### C011 - Agent Card is valid JSON
 
-- `blocked`: 534/2017 (26.5%) of capped scanned targets
-- `fail`: 28/2017 (1.4%) of capped scanned targets
-- `pass`: 1455/2017 (72.1%) of capped scanned targets
+- `blocked`: 580/2015 (28.8%) of capped scanned targets
+- `fail`: 32/2015 (1.6%) of capped scanned targets
+- `pass`: 1403/2015 (69.6%) of capped scanned targets
 
 ### C012 - Agent Card validates against official v1 schema
 
-- `blocked`: 562/2017 (27.9%) of capped scanned targets
-- `fail`: 389/2017 (19.3%) of capped scanned targets
-- `pass`: 87/2017 (4.3%) of capped scanned targets
-- `skip`: 979/2017 (48.5%) of capped scanned targets
+- `blocked`: 612/2015 (30.4%) of capped scanned targets
+- `fail`: 372/2015 (18.5%) of capped scanned targets
+- `pass`: 91/2015 (4.5%) of capped scanned targets
+- `skip`: 940/2015 (46.7%) of capped scanned targets
 
 ### C013 - Agent Card declares usable identity and interface
 
-- `blocked`: 562/2017 (27.9%) of capped scanned targets
-- `fail`: 64/2017 (3.2%) of capped scanned targets
-- `pass`: 1245/2017 (61.7%) of capped scanned targets
-- `warn`: 146/2017 (7.2%) of capped scanned targets
+- `blocked`: 612/2015 (30.4%) of capped scanned targets
+- `fail`: 56/2015 (2.8%) of capped scanned targets
+- `pass`: 1211/2015 (60.1%) of capped scanned targets
+- `warn`: 136/2015 (6.7%) of capped scanned targets
 
 ### C020 - Agent answers a spec-conformant SendMessage
 
-- `blocked`: 626/2017 (31.0%) of capped scanned targets
-- `fail`: 863/2017 (42.8%) of capped scanned targets
-- `pass`: 191/2017 (9.5%) of capped scanned targets
-- `skip`: 168/2017 (8.3%) of capped scanned targets
-- `warn`: 169/2017 (8.4%) of capped scanned targets
+- `blocked`: 668/2015 (33.2%) of capped scanned targets
+- `fail`: 842/2015 (41.8%) of capped scanned targets
+- `pass`: 189/2015 (9.4%) of capped scanned targets
+- `skip`: 163/2015 (8.1%) of capped scanned targets
+- `warn`: 153/2015 (7.6%) of capped scanned targets
 
 ### C021 - Unknown method rejected with JSON-RPC -32601
 
-- `blocked`: 1489/2017 (73.8%) of capped scanned targets
-- `fail`: 3/2017 (0.1%) of capped scanned targets
-- `pass`: 213/2017 (10.6%) of capped scanned targets
-- `skip`: 300/2017 (14.9%) of capped scanned targets
-- `warn`: 12/2017 (0.6%) of capped scanned targets
+- `blocked`: 1510/2015 (74.9%) of capped scanned targets
+- `fail`: 5/2015 (0.2%) of capped scanned targets
+- `pass`: 210/2015 (10.4%) of capped scanned targets
+- `skip`: 278/2015 (13.8%) of capped scanned targets
+- `warn`: 12/2015 (0.6%) of capped scanned targets
 
 ### C022 - Declared streaming support answers a SendStreamingMessage
 
-- `blocked`: 1489/2017 (73.8%) of capped scanned targets
-- `fail`: 4/2017 (0.2%) of capped scanned targets
-- `pass`: 7/2017 (0.3%) of capped scanned targets
-- `skip`: 501/2017 (24.8%) of capped scanned targets
-- `warn`: 16/2017 (0.8%) of capped scanned targets
+- `blocked`: 1510/2015 (74.9%) of capped scanned targets
+- `fail`: 4/2015 (0.2%) of capped scanned targets
+- `pass`: 6/2015 (0.3%) of capped scanned targets
+- `skip`: 478/2015 (23.7%) of capped scanned targets
+- `warn`: 17/2015 (0.8%) of capped scanned targets
 
 ### C023 - Declared HTTP+JSON binding answers a message:send
 
-- `blocked`: 626/2017 (31.0%) of capped scanned targets
-- `fail`: 106/2017 (5.3%) of capped scanned targets
-- `pass`: 8/2017 (0.4%) of capped scanned targets
-- `skip`: 1258/2017 (62.4%) of capped scanned targets
-- `warn`: 19/2017 (0.9%) of capped scanned targets
+- `blocked`: 668/2015 (33.2%) of capped scanned targets
+- `fail`: 100/2015 (5.0%) of capped scanned targets
+- `pass`: 9/2015 (0.4%) of capped scanned targets
+- `skip`: 1222/2015 (60.6%) of capped scanned targets
+- `warn`: 16/2015 (0.8%) of capped scanned targets
 
 ### C030 - Declared security schemes are coherent
 
-- `blocked`: 562/2017 (27.9%) of capped scanned targets
-- `fail`: 4/2017 (0.2%) of capped scanned targets
-- `pass`: 74/2017 (3.7%) of capped scanned targets
-- `skip`: 1280/2017 (63.5%) of capped scanned targets
-- `warn`: 97/2017 (4.8%) of capped scanned targets
+- `blocked`: 612/2015 (30.4%) of capped scanned targets
+- `fail`: 4/2015 (0.2%) of capped scanned targets
+- `pass`: 83/2015 (4.1%) of capped scanned targets
+- `skip`: 1233/2015 (61.2%) of capped scanned targets
+- `warn`: 83/2015 (4.1%) of capped scanned targets
 
 ### C031 - Agent Card signatures are structurally valid JWS
 
-- `blocked`: 562/2017 (27.9%) of capped scanned targets
-- `fail`: 1/2017 (0.0%) of capped scanned targets
-- `pass`: 57/2017 (2.8%) of capped scanned targets
-- `skip`: 1397/2017 (69.3%) of capped scanned targets
+- `blocked`: 612/2015 (30.4%) of capped scanned targets
+- `fail`: 1/2015 (0.0%) of capped scanned targets
+- `pass`: 58/2015 (2.9%) of capped scanned targets
+- `skip`: 1344/2015 (66.7%) of capped scanned targets
 
 ### C032 - TLS configuration and certificate posture
 
-- `blocked`: 138/2017 (6.8%) of capped scanned targets
-- `pass`: 1871/2017 (92.8%) of capped scanned targets
-- `skip`: 6/2017 (0.3%) of capped scanned targets
-- `warn`: 2/2017 (0.1%) of capped scanned targets
+- `blocked`: 150/2015 (7.4%) of capped scanned targets
+- `pass`: 1854/2015 (92.0%) of capped scanned targets
+- `skip`: 6/2015 (0.3%) of capped scanned targets
+- `warn`: 5/2015 (0.2%) of capped scanned targets
 
 ## Limitations
 
